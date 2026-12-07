@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           git init "$RUNNER_TEMP/dct3-emsdk"
-          git -C "$RUNNER_TEMP/dct3-emsdk" remote add origin https://github.com/emscripten-core/emsdk.git
+          git -C "$RUNNER_TEMP/dct3-emsdk" remote add origin https://github.com
           git -C "$RUNNER_TEMP/dct3-emsdk" fetch --depth 1 origin 0dfff153dc3c596948ac088b8853006c570f2609
           git -C "$RUNNER_TEMP/dct3-emsdk" checkout --detach FETCH_HEAD
           "$RUNNER_TEMP/dct3-emsdk/emsdk" install 5.0.7
@@ -27,3 +27,9 @@ jobs:
           make -j2 WEB_FW= WEB_COSIM=0 all
           node tools/check_web_release.mjs
           test ! -e web/dct3.data
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: nokia-dct3-web
+          path: web/
+          
